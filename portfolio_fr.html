@@ -8,16 +8,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --soil: #2b2118;
-    --wheat: #f4ecd8;
-    --wheat-deep: #e9dcc0;
-    --terracotta: #c1592c;
-    --olive: #5c6e3f;
-    --olive-deep: #3e4a2a;
-    --ink: #1f2a23;
-    --cream-card: #fbf6ea;
-    --line: rgba(43,33,24,0.14);
-    --gold: #b5872f;
+    --soil: #112638;
+    --wheat: #edf4f7;
+    --wheat-deep: #dfeef4;
+    --terracotta: #0f6b9a;
+    --olive: #1f8a9e;
+    --olive-deep: #126d7e;
+    --ink: #0f1f2c;
+    --cream-card: #f7fbfd;
+    --line: rgba(17,38,56,0.14);
+    --gold: #1ca0cc;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -459,6 +459,15 @@
     align-items: center;
     gap: 7px;
   }
+  .pill-link {
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .pill-link:hover {
+    transform: translateY(-1px);
+    border-color: rgba(193,89,44,0.35);
+    box-shadow: 0 8px 18px rgba(43,33,24,0.08);
+  }
   .pill .pill-icon {
     width: 16px;
     height: 16px;
@@ -689,7 +698,7 @@
     <div class="brand">
       <div class="brand-mark">Portfolio</div>
       <div class="brand-name">Safae<br>KLOU</div>
-      <div class="brand-role">Ingénieure Agroéconomiste &amp; Spécialiste Supply Chain</div>
+      <div class="brand-role">Engineering precision | Supply Chain scale | Analytics-driven performance</div>
     </div>
 
     <nav class="nav" id="nav">
@@ -715,14 +724,14 @@
     <!-- À PROPOS -->
     <section class="section active" id="about">
       <div class="eyebrow">Notes de terrain</div>
-      <h1 class="section-title">Là où l'<em>agronomie</em><br>rencontre la <em>logistique</em>.</h1>
-      <p class="lede">Je suis une ingénieure formée à penser dans deux systèmes à la fois : comment la nourriture est produite, et comment elle circule. Cette double vision est rare — et c'est exactement ce qui rend les chaînes d'approvisionnement agricoles plus performantes, de bout en bout.</p>
+      <h1 class="section-title">Là où la <em>supply chain</em><br>rencontre la <em>stratégie</em>.</h1>
+      <p class="lede">Il existe une idée reçue selon laquelle la supply chain consiste à déplacer des produits. Ce n'est pas le cas. Il s'agit de faire circuler l'information assez vite pour prendre des décisions avant même que le produit n'arrive.</p>
 
       <div class="hero-grid">
         <div class="hero-text">
-          <p>Je suis titulaire d'un diplôme d'ingénieur d'État en <strong>agroéconomie</strong> de l'Institut Agronomique et Vétérinaire Hassan II à Rabat — une formation double combinant sciences agronomiques fondamentales (génétique, phytopathologie, gestion des sols et de l'eau) avec l'économie, l'économétrie et la politique agricole.</p>
-          <p>J'ai complété ce parcours par un Master en <strong>chaînes de valeur agroalimentaires durables</strong> à l'IAMM-CIHEAM / Université de Montpellier, axé sur la logistique, la stratégie environnementale et le commerce international — affinant le volet opérationnel des mêmes problématiques.</p>
-          <p>Concrètement, cela signifie que je peux lire un problème du champ à l'entrepôt jusqu'au carnet de commandes du client — et identifier où se situe réellement la friction.</p>
+          <p>Mon double diplôme me donne une grille de lecture singulière : l'ingénierie m'a appris la physique du fonctionnement des choses, tandis que le management m'a appris la psychologie de ce qui les met en mouvement.</p>
+          <p>J'ai affûté cette grille dans le secteur agroalimentaire, une industrie où la marge d'erreur se mesure en heures, pas en jours. Mais je ne vise pas un secteur en particulier. Ce que je recherche, c'est la complexité.</p>
+          <p>Je recherche des opportunités où je peux utiliser l'analytique avancée pour débloquer la performance, quel que soit le secteur. Je suis convaincue que ma capacité à disséquer les données, modéliser les variables et prévoir les résultats est un langage universel, aussi pertinent pour les pièces automobiles que pour les produits pharmaceutiques.</p>
 
           <div class="stat-row">
             <div class="stat">
@@ -954,36 +963,30 @@
     <!-- COMPÉTENCES -->
     <section class="section" id="skills">
       <div class="eyebrow">Boîte à outils</div>
-      <h1 class="section-title">Méthodes, logiciels <em>&amp; langues</em>.</h1>
-      <p class="lede">Certifications en méthodologies de processus combinées à une maîtrise pratique des outils data et supply chain.</p>
+      <h1 class="section-title">Certifications, <em>skills</em><br>&amp; outils.</h1>
+      <p class="lede">Méthodes opérationnelles, forces analytiques et stack logicielle que j'utilise pour transformer la complexité en décisions.</p>
 
       <div class="skills-grid">
         <div class="skill-group">
-          <h3>Certifications processus &amp; qualité</h3>
+          <h3>Certifications</h3>
           <div class="skill-pills">
-            <span class="pill strong"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61z"/></svg></span>Lean Six Sigma — Green Belt</span>
-            <span class="pill strong"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg></span>Process Mapping — Black Belt</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M5.07 19H18.93a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"/></svg></span>Gestion des risques — AMDEC</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></span>ISO 31000</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></span>Agile &amp; Scrum</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5m-4.75-11.396c.251.023.501.05.75.082M12 12.5l-3 3m3-3l3 3"/></svg></span>Prompting IA</span>
+            <a class="pill pill-link strong" href="certificate-viewer.html?file=certifs/LeanSixSigma_Safae_KLOU.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61z"/></svg></span>Lean Six Sigma - Green Belt</a>
+            <a class="pill pill-link strong" href="certificate-viewer.html?file=certifs/Safae-KLOU-BlackBelt_LeanSixSigma.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg></span>Lean Six Sigma - Black Belt</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/Safae-KLOU-ProcessImprovement.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h4v3H4zm6-5h4v8h-4zm6-6h4v14h-4z"/></svg></span>Amélioration des processus</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/FMEA_ISO31000_udemy.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M5.07 19H18.93a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"/></svg></span>Gestion des risques - AMDEC</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/Safae-KLOU-ISO31000.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></span>ISO 31000</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/Safae-KLOU-Agile_scrum.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></span>Agile &amp; Scrum</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/AI_Prompting_certif.png" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5m-4.75-11.396c.251.023.501.05.75.082M12 12.5l-3 3m3-3l3 3"/></svg></span>Prompting IA</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/PowerBI_SafaeKLOU.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#F2C811"/><path d="M12 6v6l4 4" fill="none" stroke="#3B3838" stroke-width="2" stroke-linecap="round"/></svg></span>Power BI</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/Udemy_SQL_Safae.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b3f00" stroke-width="1.7"><ellipse cx="12" cy="6" rx="6.5" ry="2.8"/><path d="M5.5 6v4c0 1.55 2.91 2.8 6.5 2.8s6.5-1.25 6.5-2.8V6"/><path d="M5.5 10v4c0 1.55 2.91 2.8 6.5 2.8s6.5-1.25 6.5-2.8v-4"/><path d="M5.5 14v4c0 1.55 2.91 2.8 6.5 2.8s6.5-1.25 6.5-2.8v-4"/></svg></span>SQL</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/Udemy_TimeSeriesAnalysisPython.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M9.585 11.692h4.328s2.432.039 2.432-2.35V5.391S16.714 3 11.783 3C6.85 3 7.097 5.391 7.097 5.391v2.539h4.457v.766H4.83S2 8.295 2 12.158c0 3.864 2.47 3.727 2.47 3.727h1.474v-1.795s-.08-2.47 2.43-2.47z" fill="#366A96"/><path d="M14.415 12.308h-4.328s-2.432-.039-2.432 2.35v3.951S7.286 21 12.217 21c4.932 0 4.686-2.391 4.686-2.391v-2.539h-4.457v-.766h6.724S22 15.705 22 11.842c0-3.864-2.47-3.727-2.47-3.727h-1.474v1.795s.08 2.47-2.43 2.47z" fill="#FFC836"/><circle cx="8.95" cy="6.65" r=".92" fill="#366A96"/><circle cx="15.05" cy="17.35" r=".92" fill="#FFC836"/></svg></span>Analyse de séries temporelles Python</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/Uemy_CSCP_Safae.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></span>Supply Chain Management</a>
+            <a class="pill pill-link" href="certificate-viewer.html?file=certifs/TOSA_safae_klou.pdf" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="#2B579A"><rect x="3" y="4" width="18" height="16" rx="2" fill="#2B579A"/><path d="M8 8h2.2l1.5 2.7L13.2 8h2.1l-2.4 4 2.6 4h-2.2l-1.6-2.8L10 16H7.9l2.5-4z" fill="#fff"/></svg></span>TOSA Outils bureautiques</a>
           </div>
         </div>
 
         <div class="skill-group">
-          <h3>Outils &amp; formations techniques</h3>
-          <div class="skill-pills">
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="#0070C0"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="#0070C0" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="8" font-weight="bold" fill="#0070C0" font-family="sans-serif">SAP</text></svg></span>SAP AFO</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M21.17 3H2.83A1.83 1.83 0 001 4.83v14.34A1.83 1.83 0 002.83 21h18.34A1.83 1.83 0 0023 19.17V4.83A1.83 1.83 0 0021.17 3z" fill="#217346"/><path d="M5 7h2v10H5zm4 3h2v7H9zm4-1h2v8h-2zm4 2h2v6h-2z" fill="white"/></svg></span>Excel — TCD &amp; Reporting</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#F2C811"/><path d="M12 6v6l4 4" fill="none" stroke="#3B3838" stroke-width="2" stroke-linecap="round"/></svg></span>Power BI</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M9.585 11.692h4.328s2.432.039 2.432-2.35V5.391S16.714 3 11.783 3C6.85 3 7.097 5.391 7.097 5.391v2.539h4.457v.766H4.83S2 8.295 2 12.158c0 3.864 2.47 3.727 2.47 3.727h1.474v-1.795s-.08-2.47 2.43-2.47z" fill="#366A96"/><path d="M14.415 12.308h-4.328s-2.432-.039-2.432 2.35v3.951S7.286 21 12.217 21c4.932 0 4.686-2.391 4.686-2.391v-2.539h-4.457v-.766h6.724S22 15.705 22 11.842c0-3.864-2.47-3.727-2.47-3.727h-1.474v1.795s.08 2.47-2.43 2.47z" fill="#FFC836"/><circle cx="8.95" cy="6.65" r=".92" fill="#366A96"/><circle cx="15.05" cy="17.35" r=".92" fill="#FFC836"/></svg></span>Python — Prévision de la demande</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 6v12a2 2 0 002 2h12a2 2 0 002-2V6M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke="#E48E00" stroke-width="2"/><path d="M8 10h2v6H8zm6 0h2v6h-2z" fill="#E48E00"/></svg></span>SQL</span>
-            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></span>Supply Chain Management (Udemy / Pluralsight)</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <h3>Expertise métier</h3>
+          <h3>Skills</h3>
           <div class="skill-pills">
             <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5c6e3f" stroke-width="2"><path d="M12 20V10m0 0c-2-3-5-4-7-3m7 3c2-3 5-4 7-3M7 20h10"/></svg></span>Chaînes de valeur agroalimentaires</span>
             <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 4 4 5-5"/></svg></span>Planification demande &amp; capacité</span>
@@ -995,27 +998,44 @@
         </div>
 
         <div class="skill-group">
+          <h3>Outils</h3>
+          <div class="skill-pills">
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M21.17 3H2.83A1.83 1.83 0 001 4.83v14.34A1.83 1.83 0 002.83 21h18.34A1.83 1.83 0 0023 19.17V4.83A1.83 1.83 0 0021.17 3z" fill="#217346"/><path d="M6 6l4 1.1v9.8L6 18z" fill="#185C37"/><path d="M11 6h7v12h-7z" fill="#33C481"/><path d="M7.1 9.1h1.5l1.1 1.9 1.1-1.9h1.5l-1.8 2.9 1.9 3h-1.5l-1.2-2-1.2 2H7l1.9-3z" fill="#fff"/></svg></span>Excel</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" fill="#0F9D58"/><path d="M6 8h12M6 12h8M6 16h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M16 8l2 2 3-4" stroke="#D7F7E4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Power Query</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#217346"/><path d="M6 8h12M6 12h12M6 16h7" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><text x="15" y="18" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="sans-serif">fx</text></svg></span>Excel Solver</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="#0070C0"><path d="M4 5h16l-2 14H2z" fill="#0070C0"/><path d="M6.5 8.5h7.8l-1 7H5.5z" fill="#fff" opacity="0.16"/><text x="12" y="16" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="sans-serif">SAP</text></svg></span>SAP</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M5 18a2 2 0 01-2-2V8a2 2 0 012-2h2a2 2 0 012 2v8a2 2 0 01-2 2H5zm6 0a2 2 0 01-2-2V5a2 2 0 012-2h2a2 2 0 012 2v11a2 2 0 01-2 2h-2zm6 0a2 2 0 01-2-2v-5a2 2 0 012-2h2a2 2 0 012 2v5a2 2 0 01-2 2h-2z" fill="#F2C811"/></svg></span>Power BI</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b3f00" stroke-width="1.7"><ellipse cx="12" cy="6" rx="6.5" ry="2.8"/><path d="M5.5 6v4c0 1.55 2.91 2.8 6.5 2.8s6.5-1.25 6.5-2.8V6"/><path d="M5.5 10v4c0 1.55 2.91 2.8 6.5 2.8s6.5-1.25 6.5-2.8v-4"/><path d="M5.5 14v4c0 1.55 2.91 2.8 6.5 2.8s6.5-1.25 6.5-2.8v-4"/></svg></span>SQL</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M9.585 11.692h4.328s2.432.039 2.432-2.35V5.391S16.714 3 11.783 3C6.85 3 7.097 5.391 7.097 5.391v2.539h4.457v.766H4.83S2 8.295 2 12.158c0 3.864 2.47 3.727 2.47 3.727h1.474v-1.795s-.08-2.47 2.43-2.47z" fill="#366A96"/><path d="M14.415 12.308h-4.328s-2.432-.039-2.432 2.35v3.951S7.286 21 12.217 21c4.932 0 4.686-2.391 4.686-2.391v-2.539h-4.457v-.766h6.724S22 15.705 22 11.842c0-3.864-2.47-3.727-2.47-3.727h-1.474v1.795s.08 2.47-2.43 2.47z" fill="#FFC836"/><circle cx="8.95" cy="6.65" r=".92" fill="#366A96"/><circle cx="15.05" cy="17.35" r=".92" fill="#FFC836"/></svg></span>Python</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" fill="#1261A0"/><path d="M7 15V9h2.5a2 2 0 010 4H7m6-4h2.2a1.8 1.8 0 010 3.6H13m0 0V15m4-6h1.2a1.8 1.8 0 010 3.6H17V15" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SPSS</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="10" cy="12" rx="6.8" ry="5.3" fill="#C7D9F5" stroke="#276DC3" stroke-width="1.2"/><path d="M13.8 7.8h2.8c2 0 3.4 1.2 3.4 3 0 1.9-1.5 3.1-3.7 3.1h-2.5z" fill="#276DC3"/><text x="10" y="14.4" text-anchor="middle" font-size="7.2" font-weight="700" fill="#276DC3" font-family="sans-serif">R</text></svg></span>R Studio</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#00A650"/><circle cx="8" cy="15" r="1.4" fill="#fff"/><circle cx="12" cy="10" r="1.4" fill="#fff"/><circle cx="16" cy="13" r="1.4" fill="#fff"/><path d="M8 15l4-5 4 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Minitab</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" fill="#A4373A"/><ellipse cx="15.8" cy="12" rx="3.2" ry="5.2" fill="#fff" opacity="0.2"/><path d="M7 9.5h2.1l2 4 2-4H15v5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MS Access</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 4.5l7-1.5V21l-7-1.5z" fill="#2B579A"/><path d="M10 5h11v14H10z" fill="#41A5EE"/><path d="M6.2 9h1.7l1.1 2.2L10.1 9h1.7l-1.9 3 2.1 3H10.2L9 12.7 7.8 15H6.1l2.1-3z" fill="#fff"/></svg></span>Word</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5.5l7-1.5V20l-7-1.5z" fill="#D24726"/><path d="M10 5h11v14H10z" fill="#FF8F6B"/><path d="M12 8h7v2h-7zm0 4h5v2h-5zm0 4h6v2h-6z" fill="#fff"/><text x="6.5" y="14.6" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="sans-serif">P</text></svg></span>PowerPoint</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="canvaGradFr" x1="3" y1="3" x2="21" y2="21"><stop stop-color="#00C4CC"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#canvaGradFr)"/><path d="M15.2 8.4a4.8 4.8 0 00-6.3 7.2 4.9 4.9 0 006.6-.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>Canva</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#107C41"/><path d="M7 16V8h4.2a2.8 2.8 0 010 5.6H9.2V16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9h4M14 12h3M14 15h5" stroke="#DFF5E8" stroke-width="1.6" stroke-linecap="round"/></svg></span>MS Project</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#F08705"/><circle cx="7" cy="8" r="1.8" fill="#fff"/><circle cx="17" cy="8" r="1.8" fill="#fff"/><circle cx="12" cy="16" r="1.8" fill="#fff"/><path d="M8.6 8h6.8M8.4 9.2l2.8 5M15.6 9.2l-2.8 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></span>Draw.io</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
           <h3>Langues</h3>
           <div class="lang-row">
             <div class="lang-item">
               <div class="lang-name">Anglais</div>
-              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:90%"></div></div>
-              <div class="lang-pct">C1</div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
+              <div class="lang-pct">Full proficient</div>
             </div>
             <div class="lang-item">
               <div class="lang-name">Français</div>
-              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:95%"></div></div>
-              <div class="lang-pct">C2</div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
+              <div class="lang-pct">Full proficient</div>
             </div>
             <div class="lang-item">
               <div class="lang-name">Arabe</div>
               <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
-              <div class="lang-pct">Natif</div>
-            </div>
-            <div class="lang-item">
-              <div class="lang-name">Espagnol</div>
-              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:30%"></div></div>
-              <div class="lang-pct">A2</div>
+              <div class="lang-pct">Full proficient</div>
             </div>
           </div>
         </div>
@@ -1078,17 +1098,25 @@
           <div class="c-label">Email</div>
           <div class="c-value">safaaklou@gmail.com</div>
         </a>
+        <a class="contact-card" href="tel:+33618115268">
+          <div class="c-label">T&eacute;l&eacute;phone</div>
+          <div class="c-value">0618115268</div>
+        </a>
         <a class="contact-card" href="https://www.linkedin.com/in/safae-klou-519764249/" target="_blank" rel="noopener">
           <div class="c-label">LinkedIn</div>
           <div class="c-value">Safae KLOU</div>
         </a>
         <div class="contact-card" style="cursor:default;">
           <div class="c-label">Basée à</div>
-          <div class="c-value">Rabat, Maroc</div>
+          <div class="c-value">Grenoble, France</div>
         </div>
         <div class="contact-card" style="cursor:default;">
           <div class="c-label">Ouverte à</div>
-          <div class="c-value">Supply Chain · Agroéconomie</div>
+          <div class="c-value">International Opportunities</div>
+        </div>
+        <div class="contact-card" style="cursor:default;">
+          <div class="c-label">Focus</div>
+          <div class="c-value">Engineering, Data &amp; supply chain</div>
         </div>
       </div>
 
