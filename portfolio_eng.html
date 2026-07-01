@@ -472,12 +472,28 @@
     background: var(--cream-card);
     border: 1px solid var(--line);
     color: var(--soil);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .pill .pill-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill .pill-icon svg {
+    width: 16px;
+    height: 16px;
   }
   .pill.strong {
     background: var(--soil);
     color: var(--wheat);
     border-color: var(--soil);
   }
+  .pill.strong .pill-icon svg { fill: var(--wheat); }
 
   .lang-row { display: flex; flex-direction: column; gap: 12px; }
   .lang-item { display: flex; align-items: center; gap: 14px; }
@@ -969,36 +985,36 @@
         <div class="skill-group">
           <h3>Process &amp; quality certifications</h3>
           <div class="skill-pills">
-            <span class="pill strong">Lean Six Sigma — Green Belt</span>
-            <span class="pill strong">Process Mapping — Black Belt</span>
-            <span class="pill">Risk Management — FMEA</span>
-            <span class="pill">ISO 31000</span>
-            <span class="pill">Agile &amp; Scrum</span>
-            <span class="pill">AI Prompting</span>
+            <span class="pill strong"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61z"/></svg></span>Lean Six Sigma — Green Belt</span>
+            <span class="pill strong"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg></span>Process Mapping — Black Belt</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M5.07 19H18.93a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"/></svg></span>Risk Management — FMEA</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></span>ISO 31000</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></span>Agile &amp; Scrum</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5m-4.75-11.396c.251.023.501.05.75.082M12 12.5l-3 3m3-3l3 3"/></svg></span>AI Prompting</span>
           </div>
         </div>
 
         <div class="skill-group">
           <h3>Tools &amp; technical training</h3>
           <div class="skill-pills">
-            <span class="pill">SAP AFO</span>
-            <span class="pill">Excel — Pivot Tables &amp; Reporting</span>
-            <span class="pill">Power BI</span>
-            <span class="pill">Python — Demand Forecasting</span>
-            <span class="pill">SQL</span>
-            <span class="pill">Supply Chain Management (Udemy / Pluralsight)</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="#0070C0"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="#0070C0" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="8" font-weight="bold" fill="#0070C0" font-family="sans-serif">SAP</text></svg></span>SAP AFO</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M21.17 3H2.83A1.83 1.83 0 001 4.83v14.34A1.83 1.83 0 002.83 21h18.34A1.83 1.83 0 0023 19.17V4.83A1.83 1.83 0 0021.17 3z" fill="#217346"/><path d="M5 7h2v10H5zm4 3h2v7H9zm4-1h2v8h-2zm4 2h2v6h-2z" fill="white"/></svg></span>Excel — Pivot Tables &amp; Reporting</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#F2C811"/><path d="M12 6v6l4 4" fill="none" stroke="#3B3838" stroke-width="2" stroke-linecap="round"/></svg></span>Power BI</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M9.585 11.692h4.328s2.432.039 2.432-2.35V5.391S16.714 3 11.783 3C6.85 3 7.097 5.391 7.097 5.391v2.539h4.457v.766H4.83S2 8.295 2 12.158c0 3.864 2.47 3.727 2.47 3.727h1.474v-1.795s-.08-2.47 2.43-2.47z" fill="#366A96"/><path d="M14.415 12.308h-4.328s-2.432-.039-2.432 2.35v3.951S7.286 21 12.217 21c4.932 0 4.686-2.391 4.686-2.391v-2.539h-4.457v-.766h6.724S22 15.705 22 11.842c0-3.864-2.47-3.727-2.47-3.727h-1.474v1.795s.08 2.47-2.43 2.47z" fill="#FFC836"/><circle cx="8.95" cy="6.65" r=".92" fill="#366A96"/><circle cx="15.05" cy="17.35" r=".92" fill="#FFC836"/></svg></span>Python — Demand Forecasting</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 6v12a2 2 0 002 2h12a2 2 0 002-2V6M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke="#E48E00" stroke-width="2"/><path d="M8 10h2v6H8zm6 0h2v6h-2z" fill="#E48E00"/></svg></span>SQL</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></span>Supply Chain Management (Udemy / Pluralsight)</span>
           </div>
         </div>
 
         <div class="skill-group">
           <h3>Domain expertise</h3>
           <div class="skill-pills">
-            <span class="pill">Agri-Food Value Chains</span>
-            <span class="pill">Demand &amp; Capacity Planning</span>
-            <span class="pill">Customer Relationship Management</span>
-            <span class="pill">Logistics &amp; Transport Optimization</span>
-            <span class="pill">Econometrics</span>
-            <span class="pill">International Trade</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5c6e3f" stroke-width="2"><path d="M12 20V10m0 0c-2-3-5-4-7-3m7 3c2-3 5-4 7-3M7 20h10"/></svg></span>Agri-Food Value Chains</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 4 4 5-5"/></svg></span>Demand &amp; Capacity Planning</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>Customer Relationship Management</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 17h12M8 17l-4-4m4 4l-4 4m12-14H4m16 0l4 4m-4-4l4-4"/></svg></span>Logistics &amp; Transport Optimization</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg></span>Econometrics</span>
+            <span class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>International Trade</span>
           </div>
         </div>
 
@@ -1113,61 +1129,69 @@
   const mobileBar = document.getElementById('mobileBar');
   const mobileCaret = document.getElementById('mobileCaret');
 
-  // Typewriter animation engine
+  // Typewriter animation engine — sequential, one at a time
+  let typewriterAbort = null;
+
   function typewriterAnimate(section) {
-    // Target paragraphs and list items for typewriter effect
+    // Abort any previous running animation
+    if (typewriterAbort) { typewriterAbort.aborted = true; }
+    const controller = { aborted: false };
+    typewriterAbort = controller;
+
     const targets = section.querySelectorAll('.lede, .hero-text p, .tl-body, .project-desc, .div-card li, .sig-caption, .tl-body li');
 
     targets.forEach(el => {
-      // Store original content
       if (!el.dataset.originalText) {
         el.dataset.originalText = el.innerHTML;
       }
-      // Reset
       el.classList.add('typewriter-line');
       el.classList.remove('visible');
+      el.innerHTML = '';
     });
 
-    // Animate each line sequentially
-    let delay = 100;
-    targets.forEach((el, index) => {
-      setTimeout(() => {
-        el.classList.add('visible');
-        // Type text effect on the element
+    // Sequentially type each element one at a time
+    async function runSequential() {
+      for (let i = 0; i < targets.length; i++) {
+        if (controller.aborted) return;
+        const el = targets[i];
         const originalHTML = el.dataset.originalText;
-        const textContent = el.textContent;
-        const textLength = textContent.length;
+        const plainText = el.textContent || getPlainText(originalHTML);
 
-        // For short elements, do a quick reveal; for long ones, do a chunked reveal
-        if (textLength < 80) {
-          // Quick fade-in with cursor flash
-          el.innerHTML = '<span class="typed-text">' + originalHTML + '</span>';
-          setTimeout(() => {
-            const typedSpan = el.querySelector('.typed-text');
-            if (typedSpan) typedSpan.classList.add('done');
-          }, 400);
-        } else {
-          // Chunked typing for longer text
-          el.innerHTML = '<span class="typed-text"></span>';
-          const typedSpan = el.querySelector('.typed-text');
-          let charIndex = 0;
-          const chunkSize = 8;
-          const plainText = textContent;
+        el.classList.add('visible');
+        await typeElement(el, plainText, originalHTML, controller);
+        if (controller.aborted) return;
+      }
+    }
 
-          const typeInterval = setInterval(() => {
-            charIndex += chunkSize;
-            if (charIndex >= plainText.length) {
-              clearInterval(typeInterval);
-              el.innerHTML = originalHTML;
-              // No cursor after done
-            } else {
-              typedSpan.textContent = plainText.substring(0, charIndex);
-            }
-          }, 20);
-        }
-      }, delay);
-      delay += 120;
-    });
+    function getPlainText(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      return div.textContent;
+    }
+
+    function typeElement(el, plainText, originalHTML, ctrl) {
+      return new Promise(resolve => {
+        el.innerHTML = '<span class="typed-text"></span>';
+        const typedSpan = el.querySelector('.typed-text');
+        let charIndex = 0;
+        const chunkSize = 3;
+        const speed = 18; // ms per chunk
+
+        const typeInterval = setInterval(() => {
+          if (ctrl.aborted) { clearInterval(typeInterval); resolve(); return; }
+          charIndex += chunkSize;
+          if (charIndex >= plainText.length) {
+            clearInterval(typeInterval);
+            el.innerHTML = originalHTML;
+            resolve();
+          } else {
+            typedSpan.textContent = plainText.substring(0, charIndex);
+          }
+        }, speed);
+      });
+    }
+
+    runSequential();
   }
 
   // Navigation
