@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safae KLOU — Agroeconomics &amp; Supply Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #2b2118;
+    --wheat: #f4ecd8;
+    --wheat-deep: #e9dcc0;
+    --terracotta: #c1592c;
+    --olive: #5c6e3f;
+    --olive-deep: #3e4a2a;
+    --ink: #1f2a23;
+    --cream-card: #fbf6ea;
+    --line: rgba(43,33,24,0.14);
+    --gold: #b5872f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--wheat);
+    color: var(--soil);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 2px 2px, rgba(43,33,24,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  ::selection { background: var(--terracotta); color: var(--wheat); }
+
+  /* ===== Layout shell ===== */
+  .shell {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Sidebar nav ===== */
+  .sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    padding: 48px 32px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .brand {
+    margin-bottom: 56px;
+  }
+
+  .brand-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .brand-name {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .brand-role {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--soil);
+    opacity: 0.65;
+    line-height: 1.5;
+  }
+
+  nav.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    color: var(--soil);
+    opacity: 0.62;
+    transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    position: relative;
+    width: 100%;
+  }
+
+  .nav-item .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--terracotta);
+    opacity: 0.8;
+    width: 16px;
+    flex-shrink: 0;
+  }
+
+  .nav-item:hover {
+    opacity: 1;
+    background: rgba(193,89,44,0.08);
+    transform: translateX(2px);
+  }
+
+  .nav-item.active {
+    opacity: 1;
+    background: var(--soil);
+    color: var(--wheat);
+  }
+
+  .nav-item.active .num {
+    color: var(--gold);
+  }
+
+  .sidebar-foot {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--soil);
+    opacity: 0.5;
+    line-height: 1.7;
+  }
+
+  .sidebar-foot a { color: var(--soil); text-decoration: none; border-bottom: 1px dotted currentColor; opacity: 0.8; }
+  .sidebar-foot a:hover { opacity: 1; color: var(--terracotta); }
+
+  /* ===== Main content ===== */
+  main.content {
+    flex: 1;
+    padding: 64px 72px 96px;
+    max-width: 980px;
+    position: relative;
+  }
+
+  .section {
+    display: none;
+    animation: rise 0.5s cubic-bezier(.16,1,.3,1);
+  }
+  .section.active { display: block; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Typewriter animation for text content */
+  .typewriter-line {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .typewriter-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .typewriter-line .typed-text {
+    display: inline;
+    border-right: 2px solid var(--terracotta);
+    animation: blink-caret 0.6s step-end infinite;
+  }
+
+  .typewriter-line .typed-text.done {
+    border-right: none;
+    animation: none;
+  }
+
+  @keyframes blink-caret {
+    50% { border-color: transparent; }
+  }
+
+  /* Page entrance */
+  .page-entrance {
+    animation: pageIn 0.6s ease forwards;
+  }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Back link */
+  .back-lang {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--soil);
+    opacity: 0.5;
+    text-decoration: none;
+    z-index: 100;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+
+  .back-lang:hover {
+    opacity: 1;
+    border-color: var(--terracotta);
+    color: var(--terracotta);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--terracotta);
+  }
+
+  h1.section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  h1.section-title em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 500;
+  }
+
+  .lede {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--soil);
+    max-width: 640px;
+    margin-bottom: 8px;
+  }
+
+  /* ===== Hero (About) ===== */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: start;
+    margin-top: 36px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--soil);
+    margin-bottom: 18px;
+    opacity: 0.9;
+  }
+
+  .hero-text strong { color: var(--ink); font-weight: 600; }
+
+  .duo-card {
+    background: var(--cream-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 22px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .duo-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .duo-card.agro::before { background: var(--olive); }
+  .duo-card.scm::before { background: var(--terracotta); }
+
+  .duo-card .duo-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .duo-card.agro .duo-label { color: var(--olive-deep); }
+  .duo-card.scm .duo-label { color: var(--terracotta); }
+
+  .duo-card .duo-title {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Growth signature graphic */
+  .signature-chart {
+    background: var(--soil);
+    border-radius: 14px;
+    padding: 28px 26px 20px;
+    color: var(--wheat);
+    position: sticky;
+    top: 48px;
+  }
+  .signature-chart .sig-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .signature-chart svg { width: 100%; height: auto; display: block; }
+  .signature-chart .sig-caption {
+    margin-top: 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(244,236,216,0.65);
+  }
+
+  /* ===== Stat row ===== */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 40px 0 8px;
+  }
+  .stat {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .stat .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+  .stat .stat-label {
+    font-size: 12.5px;
+    color: var(--soil);
+    opacity: 0.65;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* ===== Project cards ===== */
+  .project-list { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+
+  .project-card {
+    border: 1px solid var(--line);
+    background: var(--cream-card);
+    border-radius: 10px;
+    padding: 26px 28px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .project-card:hover { border-color: var(--terracotta); transform: translateX(3px); }
+
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .project-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .project-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--olive-deep);
+    background: rgba(92,110,63,0.12);
+    padding: 4px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .project-desc {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--soil);
+    opacity: 0.88;
+  }
+
+  .project-metrics {
+    display: flex;
+    gap: 22px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .project-metric {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--terracotta);
+  }
+  .project-metric span { color: var(--soil); opacity: 0.55; }
+
+  /* ===== Skills ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 36px;
+  }
+
+  .skill-group h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--olive-deep);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 13px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: var(--cream-card);
+    border: 1px solid var(--line);
+    color: var(--soil);
+  }
+  .pill.strong {
+    background: var(--soil);
+    color: var(--wheat);
+    border-color: var(--soil);
+  }
+
+  .lang-row { display: flex; flex-direction: column; gap: 12px; }
+  .lang-item { display: flex; align-items: center; gap: 14px; }
+  .lang-name { width: 90px; font-size: 13.5px; font-weight: 500; color: var(--ink); flex-shrink: 0; }
+  .lang-bar-track { flex: 1; height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .lang-bar-fill { height: 100%; background: var(--terracotta); border-radius: 4px; }
+  .lang-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--soil); opacity: 0.6; width: 30px; text-align: right; flex-shrink: 0; }
+
+  /* ===== Experience timeline ===== */
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .tl-item {
+    position: relative;
+    padding-left: 34px;
+    margin-bottom: 36px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: 0; top: 4px;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: var(--wheat);
+    border: 2px solid var(--terracotta);
+  }
+  .tl-item.edu .tl-dot { border-color: var(--olive); }
+
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+  .tl-item.edu .tl-date { color: var(--olive-deep); }
+
+  .tl-title {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .tl-org { font-size: 13.5px; color: var(--soil); opacity: 0.65; margin-bottom: 10px; }
+  .tl-body { font-size: 14px; line-height: 1.75; color: var(--soil); opacity: 0.88; }
+  .tl-body ul { margin: 8px 0 0 18px; }
+  .tl-body li { margin-bottom: 5px; }
+
+  .course-toggle {
+    margin-top: 12px;
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--olive-deep);
+    cursor: pointer;
+    border-bottom: 1px dotted var(--olive-deep);
+    background: none; border: none; padding: 0;
+  }
+  .course-toggle:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+  .course-list {
+    display: none;
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--soil);
+    opacity: 0.75;
+    background: var(--cream-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .course-list.open { display: block; }
+
+  /* ===== Diverse section ===== */
+  .diverse-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  .div-card {
+    border: 1px solid var(--line);
+    background: var(--cream-card);
+    border-radius: 10px;
+    padding: 24px 26px;
+  }
+  .div-card h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 14px;
+  }
+  .div-card ul { list-style: none; }
+  .div-card li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--soil);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .div-card li:last-child { border-bottom: none; }
+  .div-card li .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--soil); opacity: 0.5; white-space: nowrap; }
+
+  /* ===== Contact ===== */
+  .contact-wrap {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .contact-card {
+    border: 1px solid var(--line);
+    background: var(--cream-card);
+    border-radius: 10px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .contact-card:hover { border-color: var(--terracotta); transform: translateY(-2px); }
+  .contact-card .c-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+  .contact-card .c-value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  footer.site-foot {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--soil);
+    opacity: 0.45;
+  }
+
+  /* Mobile nav toggle */
+  .mobile-bar { display: none; }
+
+  @media (max-width: 980px) {
+    .shell { flex-direction: column; }
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+      padding: 24px 20px;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { margin-bottom: 20px; }
+    nav.nav { display: none; flex-direction: column; }
+    nav.nav.open { display: flex; }
+    .sidebar-foot { display: none; }
+    .mobile-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--terracotta);
+    }
+    main.content { padding: 40px 22px 60px; }
+    .hero-grid, .skills-grid, .diverse-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .signature-chart { position: static; }
+    .stat-row { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  button:focus-visible, .nav-item:focus-visible, .contact-card:focus-visible, .course-toggle:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<a href="language.html" class="back-lang">&larr; Change language</a>
+
+<div class="shell page-entrance">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Portfolio</div>
+      <div class="brand-name">Safae<br>KLOU</div>
+      <div class="brand-role">Agroeconomics Engineer &amp; Supply Chain Management Specialist</div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-section="about"><span class="num">01</span>About</button>
+      <button class="nav-item" data-section="experience"><span class="num">02</span>Experience</button>
+      <button class="nav-item" data-section="projects"><span class="num">03</span>Projects</button>
+      <button class="nav-item" data-section="skills"><span class="num">04</span>Skills</button>
+      <button class="nav-item" data-section="diverse"><span class="num">05</span>Diverse</button>
+      <button class="nav-item" data-section="contact"><span class="num">06</span>Contact</button>
+    </nav>
+
+    <div class="mobile-bar" id="mobileBar">Menu <span id="mobileCaret">▾</span></div>
+
+    <div class="sidebar-foot">
+      Rabat, Morocco<br>
+      <a href="mailto:safaaklou@gmail.com">safaaklou@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/safae-klou-519764249/" target="_blank" rel="noopener">linkedin.com/in/safae-klou</a>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- ABOUT -->
+    <section class="section active" id="about">
+      <div class="eyebrow">Field notes</div>
+      <h1 class="section-title">Where <em>agronomy</em><br>meets <em>logistics</em>.</h1>
+      <p class="lede">I'm an engineer trained to think in two systems at once: how food is grown, and how it moves. That double lens is rare — and it's exactly what makes supply chains for agricultural products work better, end to end.</p>
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p>I hold a state engineering degree in <strong>agroeconomy</strong> from the Institut Agronomique et Vétérinaire Hassan II in Rabat — a dual track combining hard agronomic science (genetics, plant pathology, soil &amp; water management) with economics, econometrics and agricultural policy.</p>
+          <p>I followed that with a Master's in <strong>sustainable agri-food value chains</strong> at IAMM-CIHEAM / Université de Montpellier, focused on logistics, environmental strategy, and international trade — sharpening the operational side of the same questions.</p>
+          <p>In practice, this means I can read a problem from the field to the warehouse to the customer's order book — and find where the friction actually is.</p>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-num">2</div>
+              <div class="stat-label">Engineering &amp; Master's degrees, agronomy + supply chain</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Field &amp; corporate internships across Africa &amp; Europe</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Languages spoken across markets I work in</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="duo-card agro">
+            <div class="duo-label">Track 01 — Agroeconomics</div>
+            <div class="duo-title">IAV Hassan II, Rabat</div>
+          </div>
+          <div class="duo-card scm">
+            <div class="duo-label">Track 02 — Supply Chain</div>
+            <div class="duo-title">IAMM-CIHEAM, Montpellier</div>
+          </div>
+
+          <div class="signature-chart">
+            <div class="sig-label">From field to fulfillment</div>
+            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- baseline -->
+              <line x1="10" y1="150" x2="310" y2="150" stroke="rgba(244,236,216,0.2)" stroke-width="1"/>
+              <!-- olive growth curve: agronomy -->
+              <path d="M10 130 C 60 120, 90 90, 130 75 C 170 62, 200 55, 230 50" stroke="#9aa86b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- terracotta curve: supply chain, starts where agronomy hands off -->
+              <path d="M150 95 C 190 88, 230 65, 310 35" stroke="#e08552" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="0"/>
+              <circle cx="150" cy="95" r="4" fill="#f4ecd8"/>
+              <circle cx="310" cy="35" r="4" fill="#e08552"/>
+              <circle cx="10" cy="130" r="4" fill="#9aa86b"/>
+              <text x="10" y="165" fill="rgba(244,236,216,0.45)" font-size="9" font-family="JetBrains Mono, monospace">SOIL</text>
+              <text x="270" y="165" fill="rgba(244,236,216,0.45)" font-size="9" font-family="JetBrains Mono, monospace">SHELF</text>
+              <text x="140" y="112" fill="rgba(244,236,216,0.55)" font-size="8" font-family="JetBrains Mono, monospace">handoff</text>
+            </svg>
+            <div class="sig-caption">One continuous line — from agronomic production through to customer fulfillment. That's the system I'm built to optimize.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="eyebrow">Education &amp; experience</div>
+      <h1 class="section-title">A timeline across <em>two disciplines</em>.</h1>
+      <p class="lede">Education and fieldwork, interleaved — each step building the bridge between agronomic production and supply chain execution.</p>
+
+      <div class="timeline">
+
+        <div class="tl-item edu">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Engineering degree</div>
+          <div class="tl-title">Diplôme d'ingénieur d'état en agroéconomie</div>
+          <div class="tl-org">Institut Agronomique et Vétérinaire Hassan II — Rabat, Morocco</div>
+          <div class="tl-body">
+            A dual curriculum in agronomy and economics — from plant &amp; animal biology and soil science through to agricultural policy, econometrics and value chain development.
+            <button class="course-toggle" onclick="this.nextElementSibling.classList.toggle('open')">View full course list ↓</button>
+            <div class="course-list">
+              Mathematics (analysis &amp; algebra), optics, physics, thermal mechanics, general &amp; organic &amp; analytical chemistry, crystallography, structural &amp; metabolic biochemistry, cell &amp; molecular biology, plant &amp; animal biology, zoology, embryology, histology, entomology &amp; insect classification, animal physiology, plant &amp; animal genetics and variety selection, microbiology, phytopathology, agronomy, farm machinery, hydraulics &amp; hydrology, irrigation, soil tillage, pastoral resources, fertilization, phytosanitary treatments, descriptive &amp; inferential statistics, data analysis, computer science &amp; machine learning, database management, econometrics, decision support &amp; operations research, public finance, agricultural policy, development economics, macro &amp; microeconomics, business economics, entrepreneurship, sociology, rural institutions, marketing, international trade, financial &amp; cost accounting, value chains &amp; agricultural product marketing, agri-sector development, and product valorization.
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2021 – 2022 · 1 month</div>
+          <div class="tl-title">Rural Immersion Fieldwork</div>
+          <div class="tl-org">IAV Hassan II — Rural fieldwork program</div>
+          <div class="tl-body">First field placement of the engineering cycle, embedded in a rural community to study agricultural and socioeconomic realities on the ground — the foundation for everything that followed in value-chain and policy work.</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2022 – 2023 · 2 months</div>
+          <div class="tl-title">Farm Operations Analyst — Domaine Ahizoune</div>
+          <div class="tl-org">Commercial family-run agricultural operation</div>
+          <div class="tl-body">
+            Analyzed crop and livestock production systems on a diversified commercial farm (dairy cattle and sheep, market gardening, potatoes, cereals, and melon/watermelon/silage corn rotations), and the socio-financial relationships running the business.
+            <ul>
+              <li>Mapped irrigation and phytosanitary treatment schedules against crop variety and supplier relationships</li>
+              <li>Studied buyer relationship management and harvest scheduling</li>
+              <li>Built an inventory of pesticides, herbicides and fungicides in use</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item edu">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Master's degree</div>
+          <div class="tl-title">M2 — Sustainable Agri-Food Value Chains: Logistics, Environment &amp; Strategy</div>
+          <div class="tl-org">IAMM-CIHEAM — Université de Montpellier, France</div>
+          <div class="tl-body">
+            Specialized in the operational and strategic side of agri-food systems: warehouse and inventory management, transport, international trade, cost management, distribution &amp; supply chain management, HR, CSR, ecological transition, and circular economy.
+            <button class="course-toggle" onclick="this.nextElementSibling.classList.toggle('open')">View full course list ↓</button>
+            <div class="course-list">
+              Value chains, warehouse &amp; inventory management, transport management, international trade, cost management, marketing, distribution &amp; supply chain management, human resources management, corporate social responsibility (CSR), ecological transition, circular economy.
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2023 – 2024</div>
+          <div class="tl-title">Agri-Trade Sourcing Intern — Racines</div>
+          <div class="tl-org">Racines</div>
+          <div class="tl-body">
+            <ul>
+              <li>Sourced pesticide-residue-free cowpeas from West Africa (Benin &amp; Senegal) for European markets</li>
+              <li>Conducted in-depth supplier research with local partners to ensure compliance with European food safety &amp; quality standards</li>
+              <li>Explored sustainable and agroecological farming practices among suppliers to align with environmental and ethical sourcing goals</li>
+              <li>Negotiated quantity, quality and pricing terms directly with suppliers</li>
+              <li>Built a working understanding of Africa–Europe agri-food value chains: trade regulation, logistics and supplier management</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">May 2025 – Sep 2025 · 5 months</div>
+          <div class="tl-title">Logistics Pooling Project</div>
+          <div class="tl-org">Candia / Sodiaal Froid</div>
+          <div class="tl-body">
+            <ul>
+              <li>Led a strategic study on transport pooling, analyzing delivery consolidation across multiple business units</li>
+              <li>Targeted empty-mile reduction and load factor improvement</li>
+              <li>Collaborated with transport teams and Sodiaal Froid (Sodiaal's fresh-product logistics unit)</li>
+              <li>Ran data-driven analysis on load optimization and delivery frequency to lift operational efficiency</li>
+              <li>Gained hands-on exposure to supply chain planning and sustainable logistics strategy</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Apr 2025 – Oct 2025 · 7 months</div>
+          <div class="tl-title">Customer Operations Analyst Intern — Candia</div>
+          <div class="tl-org">Candia (end-of-studies internship)</div>
+          <div class="tl-body">
+            Owned a B2B customer portfolio — warehouses, suppliers and retail distribution — as the main interface between customers, planning and logistics.
+            <ul>
+              <li>Led a commercial-promotions project to optimize order planning and execution, reaching a <strong>100% fulfillment rate</strong> during promotional periods</li>
+              <li>Used SAP AFO for reporting and KPI tracking; structured and analyzed data in Excel (pivot tables, reporting)</li>
+              <li>Managed disputes, penalties, and credit/debit notes — investigating root causes and contesting penalties to minimize financial impact</li>
+              <li>Monitored OTIF, fill rate, backlog and backorders; analyzed demand peaks against stock availability and capacity constraints</li>
+              <li>Took ownership of root-cause analysis and escalation to supply chain and planning teams</li>
+              <li>Managed non-conformities, returns and customer claims; supported service level agreements (SLAs)</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="eyebrow">Selected work</div>
+      <h1 class="section-title">Data, applied to <em>real ground</em>.</h1>
+      <p class="lede">Analytical projects spanning agricultural economics, time-series forecasting, and sustainable water-treatment technology.</p>
+
+      <div class="project-list">
+
+        <div class="project-card">
+          <div class="project-head">
+            <div class="project-title">Determinants of Agricultural Income — M'semrir Region</div>
+            <div class="project-tag">Data Analysis</div>
+          </div>
+          <div class="project-desc">Studied apple-growing households in the M'semrir region of Morocco to identify what actually drives agricultural income — analyzing variables including farmer age, useful agricultural area (SAU), household size, and annual working days. Used Principal Component Analysis (PCA) and correlation analysis to isolate the variables that explain income variation most.</div>
+          <div class="project-metrics">
+            <div class="project-metric"><span>Method —</span> PCA + correlation analysis</div>
+            <div class="project-metric"><span>Focus —</span> apple value chain</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <div class="project-title">Moroccan Agricultural GDP — Time Series Forecasting</div>
+            <div class="project-tag">Econometrics</div>
+          </div>
+          <div class="project-desc">Modeled Morocco's agricultural GDP time series using two distinct statistical approaches — ARIMA (Autoregressive Integrated Moving Average) and linear regression — then layered in a correlation analysis between national GDP and agricultural GDP, weighed against agricultural policy shifts and rainfall abundance.</div>
+          <div class="project-metrics">
+            <div class="project-metric"><span>Method —</span> ARIMA + linear regression</div>
+            <div class="project-metric"><span>Variables —</span> rainfall, policy, GDP correlation</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <div class="project-title">SuLaMo — Desalination for Saline Farmland</div>
+            <div class="project-tag">Research · 1-month fieldwork</div>
+          </div>
+          <div class="project-desc">Joined the socioeconomic team of the SuLaMo project in Morocco, researching Membrane Capacitive Deionization (MCDI) — a new desalination technology — to support farms struggling with high soil salinity. Evaluated the technology across three lenses: water recovery, specific energy consumption, and performance across a 1–5 g/L salinity range.</div>
+          <div class="project-metrics">
+            <div class="project-metric"><span>Water recovery —</span> 60%</div>
+            <div class="project-metric"><span>Ion removal efficiency —</span> 75%</div>
+            <div class="project-metric"><span>Salinity range —</span> 1–5 g/L</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <div class="project-title">Promotional Order Fulfillment Optimization</div>
+            <div class="project-tag">Supply Chain · Candia</div>
+          </div>
+          <div class="project-desc">Led a project to optimize order planning and execution during commercial promotion periods for a B2B customer portfolio, using SAP AFO reporting and root-cause analysis on recurring disputes and capacity constraints.</div>
+          <div class="project-metrics">
+            <div class="project-metric"><span>Result —</span> 100% fulfillment rate</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <div class="project-title">Transport Pooling &amp; Load Optimization</div>
+            <div class="project-tag">Logistics · Candia / Sodiaal Froid</div>
+          </div>
+          <div class="project-desc">Strategic study analyzing the consolidation of deliveries across multiple business units to reduce empty miles and improve load factor, in collaboration with Sodiaal's fresh-product logistics unit.</div>
+          <div class="project-metrics">
+            <div class="project-metric"><span>Focus —</span> empty-mile reduction, delivery frequency</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="eyebrow">Toolkit</div>
+      <h1 class="section-title">Methods, software <em>&amp; languages</em>.</h1>
+      <p class="lede">Certified process methodologies layered with hands-on data and supply chain tooling.</p>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Process &amp; quality certifications</h3>
+          <div class="skill-pills">
+            <span class="pill strong">Lean Six Sigma — Green Belt</span>
+            <span class="pill strong">Process Mapping — Black Belt</span>
+            <span class="pill">Risk Management — FMEA</span>
+            <span class="pill">ISO 31000</span>
+            <span class="pill">Agile &amp; Scrum</span>
+            <span class="pill">AI Prompting</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; technical training</h3>
+          <div class="skill-pills">
+            <span class="pill">SAP AFO</span>
+            <span class="pill">Excel — Pivot Tables &amp; Reporting</span>
+            <span class="pill">Power BI</span>
+            <span class="pill">Python — Demand Forecasting</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Supply Chain Management (Udemy / Pluralsight)</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Domain expertise</h3>
+          <div class="skill-pills">
+            <span class="pill">Agri-Food Value Chains</span>
+            <span class="pill">Demand &amp; Capacity Planning</span>
+            <span class="pill">Customer Relationship Management</span>
+            <span class="pill">Logistics &amp; Transport Optimization</span>
+            <span class="pill">Econometrics</span>
+            <span class="pill">International Trade</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="lang-row">
+            <div class="lang-item">
+              <div class="lang-name">English</div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:90%"></div></div>
+              <div class="lang-pct">C1</div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-name">French</div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:95%"></div></div>
+              <div class="lang-pct">C2</div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-name">Arabic</div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
+              <div class="lang-pct">Native</div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-name">Spanish</div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:30%"></div></div>
+              <div class="lang-pct">A2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVERSE -->
+    <section class="section" id="diverse">
+      <div class="eyebrow">Beyond the CV</div>
+      <h1 class="section-title">Community &amp; <em>curiosity</em>.</h1>
+      <p class="lede">Engagement, representation, and the things I do outside of spreadsheets and fields.</p>
+
+      <div class="diverse-grid">
+        <div class="div-card">
+          <h3>Associations &amp; representation</h3>
+          <ul>
+            <li>Secretary — CIHEAM Student Association <span class="meta">Montpellier</span></li>
+            <li>Member — AMEIA (Association Marocaine des Élèves Ingénieurs Agronomes) <span class="meta">Morocco</span></li>
+            <li>IAV Hassan II representative — 16th SIAM (Salon International de l'Agriculture au Maroc) <span class="meta">Meknès</span></li>
+          </ul>
+        </div>
+
+        <div class="div-card">
+          <h3>Volunteering</h3>
+          <ul>
+            <li>Volunteer — Association Gheriss <span class="meta">Community</span></li>
+            <li>Member — Noujoum Gheriss Karate Shotokan Club <span class="meta">Sport</span></li>
+          </ul>
+        </div>
+
+        <div class="div-card">
+          <h3>Hobbies &amp; interests</h3>
+          <ul>
+            <li>Reading manhwa &amp; manga <span class="meta">📖</span></li>
+            <li>Watching anime <span class="meta">🎬</span></li>
+            <li>Karate Shotokan <span class="meta">🥋</span></li>
+            <li>Hiking <span class="meta">⛰️</span></li>
+          </ul>
+        </div>
+
+        <div class="div-card">
+          <h3>Ongoing learning</h3>
+          <ul>
+            <li>Power BI &amp; data visualization <span class="meta">Pluralsight</span></li>
+            <li>Demand forecasting with Python <span class="meta">Udemy</span></li>
+            <li>SQL for supply chain data <span class="meta">Udemy</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="eyebrow">Let's talk</div>
+      <h1 class="section-title">Looking for a <em>unique associate?</em></h1>
+      <p class="lede">Open to opportunities at the intersection of agronomy, data and supply chain. Reach out — I'd love to hear what you're building.</p>
+
+      <div class="contact-wrap">
+        <a class="contact-card" href="mailto:safaaklou@gmail.com">
+          <div class="c-label">Email</div>
+          <div class="c-value">safaaklou@gmail.com</div>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/safae-klou-519764249/" target="_blank" rel="noopener">
+          <div class="c-label">LinkedIn</div>
+          <div class="c-value">Safae KLOU</div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="c-label">Based in</div>
+          <div class="c-value">Rabat, Morocco</div>
+        </div>
+        <div class="contact-card" style="cursor:default;">
+          <div class="c-label">Open to</div>
+          <div class="c-value">Supply Chain · Agroeconomics roles</div>
+        </div>
+      </div>
+
+      <footer class="site-foot">© Safae KLOU — built field to fulfillment.</footer>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const sections = document.querySelectorAll('.section');
+  const nav = document.getElementById('nav');
+  const mobileBar = document.getElementById('mobileBar');
+  const mobileCaret = document.getElementById('mobileCaret');
+
+  // Typewriter animation engine
+  function typewriterAnimate(section) {
+    // Target paragraphs and list items for typewriter effect
+    const targets = section.querySelectorAll('.lede, .hero-text p, .tl-body, .project-desc, .div-card li, .sig-caption, .tl-body li');
+
+    targets.forEach(el => {
+      // Store original content
+      if (!el.dataset.originalText) {
+        el.dataset.originalText = el.innerHTML;
+      }
+      // Reset
+      el.classList.add('typewriter-line');
+      el.classList.remove('visible');
+    });
+
+    // Animate each line sequentially
+    let delay = 100;
+    targets.forEach((el, index) => {
+      setTimeout(() => {
+        el.classList.add('visible');
+        // Type text effect on the element
+        const originalHTML = el.dataset.originalText;
+        const textContent = el.textContent;
+        const textLength = textContent.length;
+
+        // For short elements, do a quick reveal; for long ones, do a chunked reveal
+        if (textLength < 80) {
+          // Quick fade-in with cursor flash
+          el.innerHTML = '<span class="typed-text">' + originalHTML + '</span>';
+          setTimeout(() => {
+            const typedSpan = el.querySelector('.typed-text');
+            if (typedSpan) typedSpan.classList.add('done');
+          }, 400);
+        } else {
+          // Chunked typing for longer text
+          el.innerHTML = '<span class="typed-text"></span>';
+          const typedSpan = el.querySelector('.typed-text');
+          let charIndex = 0;
+          const chunkSize = 8;
+          const plainText = textContent;
+
+          const typeInterval = setInterval(() => {
+            charIndex += chunkSize;
+            if (charIndex >= plainText.length) {
+              clearInterval(typeInterval);
+              el.innerHTML = originalHTML;
+              // No cursor after done
+            } else {
+              typedSpan.textContent = plainText.substring(0, charIndex);
+            }
+          }, 20);
+        }
+      }, delay);
+      delay += 120;
+    });
+  }
+
+  // Navigation
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const target = item.getAttribute('data-section');
+
+      navItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+
+      sections.forEach(s => s.classList.remove('active'));
+      const activeSection = document.getElementById(target);
+      activeSection.classList.add('active');
+
+      // Trigger typewriter animation
+      typewriterAnimate(activeSection);
+
+      document.querySelector('main.content').scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (window.innerWidth <= 980) {
+        nav.classList.remove('open');
+        mobileCaret.textContent = '▾';
+      }
+    });
+  });
+
+  mobileBar.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    mobileCaret.textContent = nav.classList.contains('open') ? '▴' : '▾';
+  });
+
+  // Animate the first visible section on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const firstActive = document.querySelector('.section.active');
+    if (firstActive) {
+      setTimeout(() => typewriterAnimate(firstActive), 300);
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safae KLOU — Choose Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1f2a23;
+    color: #f4ecd8;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 2px 2px, rgba(244,236,216,0.03) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .language-container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards 0.2s;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lang-header {
+    margin-bottom: 12px;
+  }
+
+  .lang-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #c1592c;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 0.6s;
+  }
+
+  .lang-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 0.8s;
+  }
+
+  .lang-title em {
+    font-style: italic;
+    color: #c1592c;
+  }
+
+  .lang-subtitle {
+    font-size: 15px;
+    color: rgba(244, 236, 216, 0.5);
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 1s;
+  }
+
+  /* Language cards */
+  .lang-cards {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 1.2s;
+  }
+
+  .lang-card {
+    position: relative;
+    width: 260px;
+    padding: 48px 36px 40px;
+    border: 1px solid rgba(244, 236, 216, 0.12);
+    border-radius: 14px;
+    background: rgba(244, 236, 216, 0.03);
+    text-decoration: none;
+    color: #f4ecd8;
+    transition: all 0.4s cubic-bezier(.16,1,.3,1);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .lang-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(193, 89, 44, 0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .lang-card:hover {
+    border-color: #c1592c;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(193, 89, 44, 0.15);
+  }
+
+  .lang-card:hover::before {
+    opacity: 1;
+  }
+
+  .lang-card:hover .lang-card-icon {
+    transform: scale(1.1);
+  }
+
+  .lang-card-icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .lang-card-name {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .lang-card-native {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(244, 236, 216, 0.45);
+    letter-spacing: 0.05em;
+  }
+
+  .lang-card-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    font-size: 20px;
+    color: #c1592c;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s ease;
+  }
+
+  .lang-card:hover .lang-card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Decorative elements */
+  .deco-circle {
+    position: fixed;
+    border-radius: 50%;
+    border: 1px solid rgba(193, 89, 44, 0.08);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .deco-circle-1 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .deco-circle-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -80px;
+    left: -80px;
+    animation: pulse 8s ease-in-out infinite 2s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Page exit */
+  .page-exit {
+    animation: fadeOutScale 0.5s ease forwards;
+  }
+
+  @keyframes fadeOutScale {
+    to { opacity: 0; transform: scale(0.97) translateY(10px); }
+  }
+
+  /* Back link */
+  .back-link {
+    position: fixed;
+    top: 28px;
+    left: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(244, 236, 216, 0.4);
+    text-decoration: none;
+    z-index: 10;
+    transition: color 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 1.5s;
+  }
+
+  .back-link:hover { color: #c1592c; }
+</style>
+</head>
+<body>
+
+<div class="deco-circle deco-circle-1"></div>
+<div class="deco-circle deco-circle-2"></div>
+
+<a href="index.html" class="back-link">&larr; Back</a>
+
+<div class="language-container" id="langContainer">
+  <div class="lang-header">
+    <div class="lang-eyebrow">Select your language</div>
+    <div class="lang-title">How would you like<br>to <em>explore?</em></div>
+    <div class="lang-subtitle">Choose your preferred language to continue</div>
+  </div>
+
+  <div class="lang-cards">
+    <a href="portfolio_eng.html" class="lang-card" id="cardEn">
+      <span class="lang-card-icon">&#127468;&#127463;</span>
+      <div class="lang-card-name">English</div>
+      <div class="lang-card-native">Read in English</div>
+      <span class="lang-card-arrow">&rarr;</span>
+    </a>
+
+    <a href="portfolio_fr.html" class="lang-card" id="cardFr">
+      <span class="lang-card-icon">&#127467;&#127479;</span>
+      <div class="lang-card-name">Fran&ccedil;ais</div>
+      <div class="lang-card-native">Lire en fran&ccedil;ais</div>
+      <span class="lang-card-arrow">&rarr;</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  // Smooth page transitions
+  document.querySelectorAll('.lang-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = this.getAttribute('href');
+      document.getElementById('langContainer').classList.add('page-exit');
+      setTimeout(() => {
+        window.location.href = target;
+      }, 500);
+    });
+  });
+
+  document.querySelector('.back-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = this.getAttribute('href');
+    document.getElementById('langContainer').classList.add('page-exit');
+    setTimeout(() => {
+      window.location.href = target;
+    }, 500);
+  });
+</script>
+
+</body>
+</html>

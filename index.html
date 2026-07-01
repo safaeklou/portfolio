@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safae KLOU — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1f2a23;
+    color: #f4ecd8;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Particle dots background */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(244, 236, 216, 0.15);
+    border-radius: 50%;
+    animation: float 8s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+    25% { transform: translateY(-30px) translateX(10px); opacity: 0.4; }
+    50% { transform: translateY(-15px) translateX(-10px); opacity: 0.2; }
+    75% { transform: translateY(-40px) translateX(5px); opacity: 0.35; }
+  }
+
+  /* Main container */
+  .greeting-container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 0.3s;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Decorative line */
+  .deco-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c1592c, transparent);
+    margin: 0 auto 40px;
+    animation: expandLine 1.2s ease forwards 1s;
+  }
+
+  @keyframes expandLine {
+    to { width: 120px; }
+  }
+
+  /* Greeting text with typing effect */
+  .greeting-hello {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c1592c;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 1.2s;
+  }
+
+  .greeting-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 1.6s;
+  }
+
+  .greeting-name em {
+    font-style: italic;
+    color: #c1592c;
+  }
+
+  .greeting-role {
+    font-size: 17px;
+    color: rgba(244, 236, 216, 0.6);
+    line-height: 1.6;
+    max-width: 460px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 2s;
+  }
+
+  /* Typing cursor for welcome text */
+  .typing-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #c1592c;
+    width: 0;
+    animation: typing 2s steps(20) forwards 2.5s, blinkCursor 0.6s step-end infinite 2.5s;
+  }
+
+  @keyframes typing {
+    to { width: 100%; }
+  }
+
+  @keyframes blinkCursor {
+    50% { border-color: transparent; }
+  }
+
+  .welcome-msg {
+    margin-top: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: rgba(244, 236, 216, 0.5);
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 2.4s;
+  }
+
+  /* Enter button */
+  .enter-btn {
+    margin-top: 48px;
+    display: inline-block;
+    padding: 14px 40px;
+    border: 1px solid rgba(193, 89, 44, 0.5);
+    border-radius: 6px;
+    color: #f4ecd8;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 4.5s;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .enter-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c1592c;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+
+  .enter-btn:hover {
+    border-color: #c1592c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(193, 89, 44, 0.2);
+  }
+
+  .enter-btn:hover::before {
+    transform: translateX(0);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Page exit animation */
+  .page-exit {
+    animation: fadeOutDown 0.6s ease forwards;
+  }
+
+  @keyframes fadeOutDown {
+    to { opacity: 0; transform: translateY(30px); }
+  }
+
+  /* Subtle grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 2px 2px, rgba(244,236,216,0.03) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="greeting-container" id="greeting">
+  <div class="deco-line"></div>
+  <div class="greeting-hello">Welcome &bull; Bienvenue</div>
+  <div class="greeting-name">Safae <em>KLOU</em></div>
+  <div class="greeting-role">Agroeconomics Engineer &amp; Supply Chain Management Specialist</div>
+  <div class="welcome-msg">
+    <span class="typing-text">Exploring where agronomy meets logistics...</span>
+  </div>
+  <a href="language.html" class="enter-btn" id="enterBtn">Enter Portfolio &rarr;</a>
+</div>
+
+<script>
+  // Generate floating particles
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = Math.random() * 100 + '%';
+    particle.style.animationDelay = (Math.random() * 8) + 's';
+    particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+    particle.style.width = (2 + Math.random() * 3) + 'px';
+    particle.style.height = particle.style.width;
+    particlesContainer.appendChild(particle);
+  }
+
+  // Smooth page transition
+  document.getElementById('enterBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = this.getAttribute('href');
+    document.getElementById('greeting').classList.add('page-exit');
+    setTimeout(() => {
+      window.location.href = target;
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
